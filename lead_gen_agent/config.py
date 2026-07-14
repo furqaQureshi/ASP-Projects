@@ -5,11 +5,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-
-if not OPENAI_API_KEY:
-    # In a real scenario, we might want to raise an error or log a warning
-    # For this agent, we'll assume it's provided via environment variable
-    pass
+OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
 
 def get_openai_api_key():
     return OPENAI_API_KEY
+
+def get_openai_base_url():
+    return OPENAI_BASE_URL
